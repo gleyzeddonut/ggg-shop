@@ -1,5 +1,5 @@
 {
-  "version": "1.4.8",
+  "version": "1.5.0",
   "url": "https://gggaudio.store/uad-doctor/download/",
-  "notes": "Recover Now shows its progress in a small panel and moves on as soon as each step is done. If the UA driver itself is hung, it tells you within seconds to power-cycle the interface instead of trying fixes that cannot work. Fixed: after a slow engine shutdown, Recover Now could leave UA Mixer Engine stopped. The menu now says why it is yellow after a UAD error."
+  "notes": "New: UAD Doctor now tells you what caused a UAD error. The notification names the plug-in that failed to load, alerts you when your DAW crashes inside a UAD plug-in, and says when an error only started after a UA software update. Find the Cause in the menu gives the full story with the evidence and what to do. Fixed: the Last error row now shows the real error code."
 }
