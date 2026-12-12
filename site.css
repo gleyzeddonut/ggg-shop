@@ -212,6 +212,9 @@ main { position: relative; overflow-x: clip; }
 .step h3 { margin: 0 0 10px; display: flex; flex-direction: column; gap: 12px; font-size: 21px; font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
 .step h3 .n { font: 500 13px/1 var(--gx-mono); color: var(--gx-a); }
 .step p { margin: 0; color: var(--gx-s); font-size: 15.5px; text-wrap: pretty; }
+.setup { margin: 0; padding: 22px 0 0; max-width: 78ch; color: var(--gx-s); font-size: 15px; text-wrap: pretty; }
+.setup strong { color: var(--gx-i); font-weight: 600; }
+.setup a { color: var(--gx-i); }
 
 .feature {
   display: grid;
