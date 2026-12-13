@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0F1016">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Thanks for buying Lock In. Your license key is on this page and in your email.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://gggaudio.store/lock-in/thanks/">
+<title>Thanks · Lock In · GGG</title>
+<link rel="icon" type="image/png" href="../../img/ggg-favicon-64.png">
+<link rel="apple-touch-icon" href="../../img/ggg-icon-180.png">
+<link rel="preload" href="../../fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../chrome.css">
+<link rel="stylesheet" href="../../site.css">
+</head>
+<body class="gx-sub" data-p="lock-in">
+
+<header class="gx-bar">
+  <div class="gx-wrap gx-bar-inner">
+    <a class="gx-brand" href="../../"><img src="../../img/ggg-logo.png" srcset="../../img/ggg-logo.png 1x, ../../img/ggg-logo@2x.png 2x" width="297" height="112" alt="GGG"><span>Audio</span></a>
+    <nav class="gx-tabs" aria-label="Products">
+      <a class="gx-tab" href="../../listenlink/"><img src="../../img/listenlink-icon.png" srcset="../../img/listenlink-icon@2x.png 2x" width="20" height="20" alt="">ListenLink</a>
+      <a class="gx-tab" href="../../blossom/"><img src="../../img/blossom-icon.png" srcset="../../img/blossom-icon@2x.png 2x" width="20" height="20" alt="">Blossom</a>
+      <a class="gx-tab" href="../../lock-in/" aria-current="page"><img src="../../img/vocal-lock-icon.png" srcset="../../img/vocal-lock-icon@2x.png 2x" width="20" height="20" alt="">Lock In</a>
+      <a class="gx-tab" href="../../cr8/"><img src="../../img/cr8-icon.png" srcset="../../img/cr8-icon@2x.png 2x" width="20" height="20" alt="">CR8</a>
+      <a class="gx-tab" href="../../uad-doctor/"><img src="../../img/uad-doctor-icon-dark.png" srcset="../../img/uad-doctor-icon-dark@2x.png 2x" width="20" height="20" alt="">UAD Doctor</a>
+    </nav>
+    <nav class="gx-links" aria-label="Site">
+      <a href="../../pricing/">Pricing</a>
+      <a href="../../support/">Support</a>
+    </nav>
+  </div>
+</header>
+<div class="gx-crumb">
+  <div class="gx-wrap">
+    <ol aria-label="Breadcrumb"><li><a href="../../">GGG Audio</a></li><li><a href="../../lock-in/">Lock In</a></li><li aria-current="page">Thanks</li></ol>
+  </div>
+</div>
+
+<main>
+  <section class="hero wrap">
+    <img class="sub-icon" src="../../img/vocal-lock-icon@2x.png" width="104" height="104" alt="">
+    <p class="eyebrow mono"><span class="live-dot" aria-hidden="true"></span> LI-05 · Thank you</p>
+    <h1 class="display" id="title">Finding your key&hellip;</h1>
+    <p class="hero-sub" id="lead">One moment. The key is being written up; it's also on its way to your email.</p>
+    <div class="keybox" id="keybox" hidden>
+      <code class="key mono" id="key"></code>
+      <button class="btn display" type="button" id="copy">Copy</button>
+    </div>
+    <ol class="key-steps" id="steps" hidden>
+      <li>Open Lock In. Don't have it yet? <a href="../download/">Download it</a> (macOS 12+, Apple silicon and Intel).</li>
+      <li>Press <strong>Cmd-,</strong> for Settings, paste the key under <strong>License</strong> and click <strong>Activate</strong>.</li>
+      <li>That's it: every mode, export, drag out and Replace in Live and Logic are yours for good.</li>
+    </ol>
+    <div class="hero-cta" id="fallback" hidden>
+      <a class="btn primary display" href="../key/">Send my key again</a>
+      <span class="cta-note mono">or email info@gggaudio.store with your receipt</span>
+    </div>
+  </section>
+</main>
+
+<footer class="gx-foot" id="support">
+  <div class="gx-wrap">
+    <div class="gx-contact">
+      <span>Support, bugs, feature requests</span>
+      <a href="mailto:info@gggaudio.store?subject=Lock%20In">info@gggaudio.store</a>
+    </div>
+    <div class="gx-foot-row">
+      <span>&copy; 2026 GGG · Tangosol LLC</span>
+      <nav aria-label="Footer"><a href="../">Lock In</a><a href="../../pricing/">Pricing</a><a href="../../terms/">Terms</a><a href="../../refund/">Refunds</a><a href="../../privacy/">Privacy</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var API = "https://cr8-licenses.dangleyzer.workers.dev";  // (the GGG license service, shared with CR8)
+  var txn = new URLSearchParams(location.search).get("_ptxn");
+  var title = document.getElementById("title"), lead = document.getElementById("lead");
+  var keybox = document.getElementById("keybox"), keyEl = document.getElementById("key");
+  var steps = document.getElementById("steps"), fallback = document.getElementById("fallback");
+  function show(key) {
+    title.textContent = "You're in.";
+    lead.textContent = "Your Lock In license key. A copy is in your email too.";
+    keyEl.textContent = key; keybox.hidden = false; steps.hidden = false;
+  }
+  function giveUp() {
+    title.textContent = "Your key is on its way.";
+    lead.textContent = "It can take a minute to arrive. Check your email, or ask for it again below.";
+    fallback.hidden = false;
+  }
+  document.getElementById("copy").addEventListener("click", function () {
+    navigator.clipboard.writeText(keyEl.textContent).then(function () {
+      var b = document.getElementById("copy"); b.textContent = "Copied";
+      setTimeout(function () { b.textContent = "Copy"; }, 1500);
+    });
+  });
+  if (!txn) { giveUp(); return; }
+  // Keep asking for up to ~2 minutes: Paddle's webhook lands 10-20 s after payment, and Workers KV
+  // can keep answering "not found" for up to 60 s after an early miss at this edge location.
+  var tries = 0, MAX = 48;
+  (function poll() {
+    fetch(API + "/key?txn=" + encodeURIComponent(txn), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ready) return show(d.key);
+      if (++tries < MAX) setTimeout(poll, 2500); else giveUp();
+    }).catch(function () { if (++tries < MAX) setTimeout(poll, 2500); else giveUp(); });
+  })();
+})();
+</script>
+<script src="../../site.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "850a6758077f404180dcd5e8a61bfe90"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

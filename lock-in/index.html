@@ -5,12 +5,12 @@
 <meta name="theme-color" content="#0F1016">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Lock In (formerly Vocal Lock) — a free Mac app that locks takes to a guide: vocal doubles and harmonies, drum loops and instruments. Align the timing, follow the pitch, or make a double. Drop files in, drag the results back into your DAW.">
+<meta name="description" content="Lock In (formerly Vocal Lock) — a Mac app that locks takes to a guide: vocal doubles and harmonies, drum loops and instruments. Align the timing, follow the pitch, or make a double. Drop files in, drag the results back into your DAW. $15 once, with a 14-day free trial.">
 <link rel="canonical" href="https://gggaudio.store/lock-in/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GGG Audio">
 <meta property="og:title" content="Lock In — Tight takes, no editing">
-<meta property="og:description" content="Free Mac app: lock vocal doubles, drum loops and instruments to a guide's timing, follow its pitch, or make a double. Drop files in, drag the results back into your DAW.">
+<meta property="og:description" content="Mac app, $15 once with a 14-day free trial: lock vocal doubles, drum loops and instruments to a guide's timing, follow its pitch, or make a double. Drop files in, drag the results back into your DAW.">
 <meta property="og:url" content="https://gggaudio.store/lock-in/">
 <meta property="og:image" content="https://gggaudio.store/lock-in/img/01-app.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -26,8 +26,8 @@
   "url": "https://gggaudio.store/lock-in/",
   "image": "https://gggaudio.store/img/vocal-lock-icon@2x.png",
   "description": "Mac app that aligns vocal doubles and harmonies, drum loops and instruments to a guide's timing, optionally follows its pitch, and makes artificial doubles.",
-  "softwareVersion": "0.12.0",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "https://gggaudio.store/lock-in/" }
+  "softwareVersion": "0.13.0",
+  "offers": { "@type": "Offer", "price": "15", "priceCurrency": "USD", "url": "https://gggaudio.store/lock-in/" }
 }
 </script>
 <link rel="icon" type="image/png" href="../img/ggg-favicon-64.png">
@@ -63,15 +63,16 @@
 
 <main>
   <section class="hero wrap" data-name="Lock In">
-    <p class="eyebrow mono"><span class="live-dot" aria-hidden="true"></span> LI-05 · v0.12.0 · Free</p>
+    <p class="eyebrow mono"><span class="live-dot" aria-hidden="true"></span> LI-05 · v0.13.0 · $15</p>
     <h1 class="display">Lock In</h1>
     <p class="hero-tag display">Tight takes, no editing.</p>
     <p class="hero-sub">Drop in a guide and the takes that go with it. Lock In moves every double, harmony, drum
        loop and instrument onto the guide's timing, follows its pitch if you want, and hands back files ready to drop
        into your DAW. <span class="dim">Formerly Vocal Lock.</span></p>
     <div class="hero-cta" id="download">
-      <a class="btn primary display" href="download/">Download — Free</a>
-      <span class="cta-note mono">Mac app · macOS 12+ · Apple silicon &amp; Intel</span>
+      <button class="btn primary display" type="button" id="buy" data-buy>Buy · $15</button>
+      <a class="btn display" href="download/">Download the free trial</a>
+      <span class="cta-note mono">14-day trial · macOS 12+ · Apple silicon &amp; Intel</span>
     </div>
     <figure class="screen" style="margin:0;">
       <button class="zoom" type="button" data-full="img/01-app.webp" aria-label="Enlarge screenshot: the Lock In app">
@@ -253,16 +254,17 @@
   <section class="section wrap">
     <div class="section-head">
       <h2 class="display">Spec sheet</h2>
-      <span class="mono">LI-05 · v0.12.0</span>
+      <span class="mono">LI-05 · v0.13.0</span>
     </div>
     <div class="table-scroll">
       <table class="spec-table">
         <tbody>
+          <tr><th scope="row">Price</th><td>$15 once, for the Macs you own. <span class="dim">14 days free with everything on. After that, without a key, Lock In aligns in Align mode only and nothing leaves it: no export, drag out or Replace. <a href="key/">Lost your key?</a></span></td></tr>
           <tr><th scope="row">Runs on</th><td>macOS 12+ · Apple silicon and Intel. Signed and notarized.</td></tr>
           <tr><th scope="row">Works with</th><td>Any DAW: drop files in, drag the results back. <span class="dim">Ableton Live (with the Live script in the <a href="https://github.com/gleyzeddonut/vocal-lock-releases/releases/latest">full installer</a>) and Logic Pro can also swap takes in place.</span></td></tr>
           <tr><th scope="row">Modes</th><td>Align, Align + Pitch, Double, Drums and Instrument. <span class="dim">Set one mode for every take, or give a take its own.</span></td></tr>
           <tr><th scope="row">Files</th><td>Reads WAV, AIFF, FLAC, MP3 and M4A at any sample rate; writes 32-bit float WAV. <span class="dim">Sessions save as .vlsession files.</span></td></tr>
-          <tr><th scope="row">Privacy</th><td>No account, no analytics. Your audio never leaves your Mac. <span class="dim">It only goes online to check for updates.</span></td></tr>
+          <tr><th scope="row">Privacy</th><td>No account, no analytics. Your audio never leaves your Mac. <span class="dim">It only goes online to check for updates and your license key.</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -272,7 +274,8 @@
     <div class="wrap">
       <h2 class="display">Every take on the guide's timing, in one drop.</h2>
       <div class="hero-cta">
-        <a class="btn primary display" href="download/">Download for macOS — Free</a>
+        <button class="btn primary display" type="button" data-buy>Buy · $15</button>
+        <a class="btn display" href="download/">Download the free trial</a>
       </div>
     </div>
   </div>
@@ -326,6 +329,38 @@
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); } /* only focusable element in the dialog */
   });
+</script>
+<script>
+(function () {
+  // ---------- buying: Paddle's overlay checkout, opened on this page (as on the CR8 page).
+  // Live since 0.13.0 (sandbox for tests: environment 'sandbox', token test_6774c3920fbdd5f297cb0f751f2,
+  // price pri_01m9p8v8bmvq4aspysft7w50tk).
+  var PADDLE = { environment: 'production', token: 'live_e58e27fe3cf2ebaab9e9d487962', priceId: 'pri_01m9phrax734vvvrvxnjck9ff5' };
+  var paddleReady = false;
+  function initPaddle() {
+    if (paddleReady || !window.Paddle) return;
+    if (PADDLE.environment === 'sandbox') Paddle.Environment.set('sandbox');
+    Paddle.Initialize({
+      token: PADDLE.token,
+      // the thanks page needs ?_ptxn= to fetch and show the key straight away
+      eventCallback: function (e) {
+        if (e && e.name === 'checkout.completed' && e.data && e.data.transaction_id) {
+          location.href = new URL('thanks/?_ptxn=' + encodeURIComponent(e.data.transaction_id), location.href).href;
+        }
+      }
+    });
+    paddleReady = true;
+  }
+  document.querySelectorAll('[data-buy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      initPaddle();
+      if (!paddleReady) { location.href = 'mailto:info@gggaudio.store?subject=Buy%20Lock%20In'; return; }
+      Paddle.Checkout.open({ items: [{ priceId: PADDLE.priceId, quantity: 1 }], settings: { theme: 'dark' } });
+    });
+  });
+  var s = document.createElement('script'); s.src = 'https://cdn.paddle.com/paddle/v2/paddle.js'; s.async = true; s.onload = initPaddle; document.head.appendChild(s);
+  if (location.hash === '#buy') document.getElementById('buy').scrollIntoView({ block: 'center' });
+})();
 </script>
 <script src="../site.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "850a6758077f404180dcd5e8a61bfe90"}'></script><!-- End Cloudflare Web Analytics -->
