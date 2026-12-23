@@ -233,6 +233,7 @@
   }
   .screen img { width: 100%; }
   .zoom { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; }
+  .screen video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--ink); }
   .caption {
     display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     padding: 12px 4px 0;
@@ -407,6 +408,7 @@
       <div class="hero-cta" id="download">
         <a class="btn primary" href="download/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Try it free</a>
         <button class="btn cyan big" type="button" id="buy" data-buy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Buy · $15</button>
+        <span class="cta-note">First 200 people: $15, then $30</span>
         <span class="cta-note">14-day trial · macOS 14+ · Apple silicon</span>
       </div>
     </div>
@@ -522,6 +524,18 @@
     </div>
   </section>
 
+  <section class="section wrap" id="how-to">
+    <figure class="screen">
+      <video controls playsinline preload="none" width="1920" height="1080" poster="img/how-to.webp" aria-label="How to use CR8 in Ableton Live, with captions on screen">
+        <source src="img/how-to.mp4" type="video/mp4">
+      </video>
+    </figure>
+    <div class="caption" aria-hidden="true">
+      <span>How to use CR8 in your DAW</span>
+      <span>turn the sound on</span>
+    </div>
+  </section>
+
   <section class="section wrap">
     <div class="card panel">
       <div class="section-head">
@@ -545,7 +559,8 @@
     <div class="hero-cta">
       <a class="btn primary" href="download/"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>Try it free</a>
       <button class="btn cyan" type="button" data-buy><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>Buy · $15</button>
-      <span class="cta-note">14-day trial · macOS 14+ · Apple silicon</span>
+      <span class="cta-note">First 200 people: $15, then $30</span>
+        <span class="cta-note">14-day trial · macOS 14+ · Apple silicon</span>
     </div>
   </div>
 </main>
